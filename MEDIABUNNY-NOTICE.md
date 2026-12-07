@@ -1,0 +1,1 @@
+The extension’s audio inspector includes [Mediabunny 1.29.1](https://www.npmjs.com/package/mediabunny/v/1.29.1), copyright Vanilagy and contributors, under the Mozilla Public License 2.0. See `MEDIABUNNY-LICENSE.txt`. The source is available in the pinned npm package. Run `npm ci` and `npm run build` to rebuild `audio-inspector.bundle.js`.

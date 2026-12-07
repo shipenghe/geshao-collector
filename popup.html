@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>歌烧素材助手</title>
+    <link rel="stylesheet" href="popup.css" />
+    <script defer src="popup.js"></script>
+  </head>
+  <body>
+    <header class="brand">
+      <img src="icons/icon48.png" width="38" height="38" alt="" />
+      <h1 data-text="name">歌烧素材助手</h1>
+    </header>
+
+    <nav class="pages" aria-label="Sections">
+      <button
+        type="button"
+        id="show-collector"
+        aria-controls="collector"
+        aria-pressed="true"
+        data-text="collectTab"
+      >
+        收集
+      </button>
+      <button
+        type="button"
+        id="show-platforms"
+        aria-controls="platforms"
+        aria-pressed="false"
+        data-text="platformsTab"
+      >
+        找素材
+      </button>
+    </nav>
+
+    <main>
+      <section id="collector">
+        <div class="collect-bar">
+          <p data-text="collectHint">在 QQ 音乐网页播放器里播放一首歌。</p>
+          <button
+            type="button"
+            class="primary"
+            id="collect-track"
+            data-text="collect"
+          >
+            收集这首
+          </button>
+        </div>
+
+        <div id="result"></div>
+        <p
+          id="notice"
+          class="notice"
+          role="status"
+          aria-live="polite"
+          hidden
+        ></p>
+      </section>
+
+      <section id="platforms" hidden>
+        <article class="platform-card">
+          <header class="platform-heading">
+            <div class="platform-mark" aria-hidden="true">QQ</div>
+            <div>
+              <h2 data-text="qqMusic">QQ 音乐</h2>
+              <p data-text="webPlayer">网页播放器</p>
+            </div>
+          </header>
+          <p data-text="platformDescription">
+            可识别当前曲目，并尝试读取已公开于播放器的音频和歌词。
+          </p>
+          <ol class="steps">
+            <li data-text="stepOpen">在 QQ 音乐网页打开一首歌，进入播放器。</li>
+            <li data-text="stepPlay">播放一会儿，让音频和歌词加载。</li>
+            <li data-text="stepCollect">
+              点击插件里的「收集这首」，查看结果。
+            </li>
+          </ol>
+          <a
+            class="button primary"
+            href="https://y.qq.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-text="openQQ"
+          >
+            打开 QQ 音乐
+          </a>
+          <a
+            class="text-link"
+            href="https://y.qq.com/n/ryqq/player"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-text="openPlayer"
+          >
+            已有播放队列？打开播放器
+          </a>
+        </article>
+      </section>
+    </main>
+  </body>
+</html>

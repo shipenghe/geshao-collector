@@ -1,0 +1,20 @@
+{
+  "name": "geshao-collector",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Geshao Collector — gather song material for your medley.",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test *.test.mjs",
+    "package": "npm run build && node package.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "esbuild": "0.21.5",
+    "fflate": "0.8.3",
+    "mediabunny": "1.29.1"
+  }
+}
