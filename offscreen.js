@@ -42,9 +42,15 @@ function bufferMessage({
     return { ok: true }
   }
   if (kind === 'BUFFER_TEXT') {
-    if (current || typeof text !== 'string' || text.length > 256_000)
+    if (
+      current ||
+      typeof text !== 'string' ||
+      text.length > 256_000 ||
+      (mime !== 'application/octet-stream' &&
+        mime !== 'text/plain;charset=utf-8')
+    )
       return failure
-    const blob = new Blob([text], { type: 'text/plain;charset=utf-8' })
+    const blob = new Blob([text], { type: mime })
     buffers.set(transferId, { blob })
     return { ok: true }
   }

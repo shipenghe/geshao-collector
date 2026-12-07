@@ -288,7 +288,12 @@ async function saveMedia(tabId, result, message) {
     } else {
       const file = lyricFile(lyrics, result.track)
       filename += '.' + file.extension
-      await buffer('BUFFER_TEXT', transferId, { text: file.text })
+      // Chrome can rename unknown extensions to .txt for text/plain blobs.
+      const mime =
+        file.extension === 'lrc'
+          ? 'application/octet-stream'
+          : 'text/plain;charset=utf-8'
+      await buffer('BUFFER_TEXT', transferId, { text: file.text, mime })
     }
     const { url } = await buffer('BUFFER_URL', transferId)
     const downloadId = await chrome.downloads.download({

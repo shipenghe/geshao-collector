@@ -207,6 +207,7 @@ test('saves a genuine timeline as LRC and uses plain text if a lyric line has no
   await browser.send({ kind: 'COLLECT_TRACK' })
   const synced = await browser.send({ kind: 'SAVE_LYRICS' })
   assert.equal(synced.filename, '原曲 - 歌手.lrc')
+  assert.equal(browser.downloads[0].blob.type, 'application/octet-stream')
   assert.equal(
     await browser.downloads[0].blob.text(),
     '[ti:原曲]\n[ar:歌手]\n[00:00.00]第一句\n[01:00.34]下一句\n'
@@ -215,6 +216,7 @@ test('saves a genuine timeline as LRC and uses plain text if a lyric line has no
   await browser.send({ kind: 'COLLECT_TRACK' })
   const plain = await browser.send({ kind: 'SAVE_LYRICS' })
   assert.equal(plain.filename, '原曲 - 歌手.txt')
+  assert.equal(browser.downloads[1].blob.type, 'text/plain;charset=utf-8')
   assert.equal(await browser.downloads[1].blob.text(), '第一句\n下一句\n')
 })
 
