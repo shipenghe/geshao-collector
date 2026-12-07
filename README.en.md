@@ -1,12 +1,14 @@
-# Geshao Collector · v0.1.0
+# Geshao Collector · v0.1.1
 
 [简体中文](README.md)
 
-Collect track details, readable audio, and lyrics for the current song in the QQ Music web player. Use the files and text in a Geshao medley.
+Collect track details, audio, and lyrics from supported music websites for your medleys.
+
+The current version supports the QQ Music web player.
 
 ## Install
 
-1. Extract `Geshao-Collector-v0.1.0.zip` and keep the enclosed `Geshao-Collector` folder.
+1. Extract `Geshao-Collector-v0.1.1.zip` and keep the enclosed `Geshao-Collector` folder.
 2. Open `chrome://extensions` in desktop Chrome or `edge://extensions` in desktop Edge and enable **Developer mode**.
 3. Choose **Load unpacked** and select the folder containing `manifest.json`. You can pin Geshao Collector from the toolbar’s extensions menu.
 

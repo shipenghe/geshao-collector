@@ -1,6 +1,6 @@
 {
   "extensionName": { "message": "Geshao Collector" },
   "extensionDescription": {
-    "message": "Collect available song audio and lyrics from the QQ Music web player for your medley."
+    "message": "Collect audio and lyrics from supported music websites for your medleys."
   }
 }

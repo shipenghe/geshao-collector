@@ -1,6 +1,6 @@
 {
   "extensionName": { "message": "歌烧素材助手" },
   "extensionDescription": {
-    "message": "从 QQ 音乐网页播放器收集可用的歌曲音频和歌词，用于制作串烧。"
+    "message": "从支持的音乐网页收集音频与歌词，为制作串烧准备素材。"
   }
 }

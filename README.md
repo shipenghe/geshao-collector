@@ -1,12 +1,14 @@
-# 歌烧素材助手 · v0.1.0
+# 歌烧素材助手 · v0.1.1
 
 [English](README.en.md)
 
-在 QQ 音乐网页播放器中收集当前歌曲的曲目信息、可读取的音频和歌词，供歌烧制作串烧时使用。
+从支持的音乐网页收集曲目信息、音频和歌词，为制作串烧准备素材。
+
+当前版本支持 QQ 音乐网页播放器。
 
 ## 安装
 
-1. 解压 `Geshao-Collector-v0.1.0.zip`，保留其中的 `Geshao-Collector` 文件夹。
+1. 解压 `Geshao-Collector-v0.1.1.zip`，保留其中的 `Geshao-Collector` 文件夹。
 2. 在桌面版 Chrome 或 Edge 打开 `chrome://extensions` 或 `edge://extensions`，开启开发者模式。
 3. 点击 **加载已解压的扩展程序**，选择包含 `manifest.json` 的文件夹。可从工具栏的扩展菜单固定歌烧素材助手。
 
