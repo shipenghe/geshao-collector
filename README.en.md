@@ -1,4 +1,4 @@
-# Geshao Collector · v0.1.2
+# Geshao Collector · v0.1.3
 
 [简体中文](README.md)
 

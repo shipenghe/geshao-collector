@@ -356,13 +356,19 @@ function renderAudio(audio) {
 }
 
 function lyricPreview(lines) {
-  const initial = lines.slice(0, 3).join('\n')
-  if (lines.length <= 3) {
+  if (lines.length <= 2) {
     const card = node('div', 'lyrics')
-    card.append(node('p', 'lyric-excerpt', initial))
+    card.append(node('p', 'lyric-excerpt', lines.join('\n')))
     return card
   }
 
+  // Skip leading credit lines in the preview without changing the export.
+  const firstLyric = lines.findIndex(
+    (line) =>
+      !/^(?:词|曲|作词|作曲|演唱|编曲|制作人|混音|歌手)\s*[:：]/.test(line)
+  )
+  const start = Math.max(0, firstLyric)
+  const initial = lines.slice(start, start + 2).join('\n')
   const card = node('details', 'lyrics')
   const summary = node('summary')
   summary.append(
@@ -389,13 +395,13 @@ function renderLyrics(lyrics) {
 
   const element = section('lyrics', t(lyrics.timed ? 'timed' : 'plainText'))
   element.append(
-    lyricPreview(lines),
     actions(
       button('copyLyrics', (target) => copyLyrics(lines.join('\n'), target)),
       button(lyrics.timed ? 'saveLrc' : 'saveTxt', (target) =>
         download('SAVE_LYRICS', {}, target)
       )
-    )
+    ),
+    lyricPreview(lines)
   )
   return element
 }
