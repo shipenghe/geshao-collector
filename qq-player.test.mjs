@@ -37,6 +37,7 @@ function fixture(overrides = {}) {
     native: [nativeAudio()],
     captured: [],
     rows: [],
+    lyricSelector: '#lrc_content',
     trial: null,
     owner: null,
     headingId: null,
@@ -81,7 +82,7 @@ function fixture(overrides = {}) {
   const document = {
     querySelector(selector) {
       if (selector === '.player__ft') return footer
-      if (selector === '#lrc_content') return lyricRegion
+      if (selector === state.lyricSelector) return lyricRegion
       if (selector.startsWith('.song_info__name') && state.headingId)
         return songLink('/n/ryqq_v2/songDetail/' + state.headingId)
       return null
@@ -311,6 +312,31 @@ test('reports a visible QQ login dialog for unavailable parts only', () => {
   loginDialog.getClientRects = () => []
   assert.equal(inspect().audio.reason, 'AUDIO_NOT_READY')
   assert.equal(inspect().lyrics.reason, 'LYRICS_UNAVAILABLE')
+})
+
+test('reads the current QQ lyric container while audio requires login', () => {
+  const { state, inspect } = fixture({
+    lyricSelector: '#qrc_ctn',
+    headingId: 'sample',
+    native: [],
+    dialogs: [
+      node('', {}, {
+        getClientRects: () => [{}],
+        querySelectorAll: () => [node('QQ登录')],
+      }),
+    ],
+    rows: [node('第一句'), node('第二句')],
+  })
+  const { lyrics, audio } = inspect()
+  assert.deepEqual(plain(lyrics), {
+    status: 'ready',
+    lines: [{ text: '第一句' }, { text: '第二句' }],
+    timed: false,
+  })
+  assert.equal(audio.reason, 'LOGIN_REQUIRED')
+
+  state.activePath = '/n/ryqq_v2/songDetail/new'
+  assert.equal(inspect().lyrics.reason, 'LYRICS_LOADING')
 })
 
 test('offers a secondary completed file only when song, preview scope, and source are unambiguous', () => {

@@ -279,6 +279,7 @@
     const cues = trackLyrics(element)
     if (cues.length) return resultLyrics(cues)
     const region =
+      document.querySelector('#qrc_ctn') ||
       document.querySelector('#lrc_content') ||
       document.querySelector('#js_lrc_content') ||
       document.querySelector('.song_info__lyric .song_info__box')
