@@ -6,9 +6,11 @@ Collect track details, audio, and lyrics from supported music websites for your 
 
 The current version supports the QQ Music web player.
 
+**[Download the latest release](https://github.com/shipenghe/geshao-collector/releases/latest)**
+
 ## Install
 
-1. Extract `Geshao-Collector-v0.1.1.zip` and keep the enclosed `Geshao-Collector` folder.
+1. Download the `Geshao-Collector-v*.zip` extension under **Assets** on the release page. Extract it and keep the enclosed `Geshao-Collector` folder. **Source code (zip)** is the source archive.
 2. Open `chrome://extensions` in desktop Chrome or `edge://extensions` in desktop Edge and enable **Developer mode**.
 3. Choose **Load unpacked** and select the folder containing `manifest.json`. You can pin Geshao Collector from the toolbar’s extensions menu.
 
@@ -23,3 +25,16 @@ The extension attempts to read available audio for the current track, up to 32 M
 ## Develop
 
 Use Node.js 20 or later. Run `npm ci`, `npm run build`, and `npm test`. To work from source, load the project root. Run `npm run package` to write the installation ZIP to `dist/`.
+
+## More extensions
+
+<table>
+  <tr>
+    <td><a href="https://github.com/shipenghe/forge-anywhere/blob/main/README.en.md"><img src="https://raw.githubusercontent.com/shipenghe/forge-anywhere/main/docs/forge-anywhere-icon.png" width="56" height="56" alt="Forge Anywhere"></a></td>
+    <td><strong><a href="https://github.com/shipenghe/forge-anywhere/blob/main/README.en.md">Forge Anywhere</a></strong><br>Send images, video, and audio from webpages to a Forge or Tusi canvas.</td>
+  </tr>
+  <tr>
+    <td><a href="https://github.com/shipenghe/douzou/blob/main/README.en.md"><img src="https://raw.githubusercontent.com/shipenghe/douzou/main/icons/icon128.png" width="56" height="56" alt="DouZou"></a></td>
+    <td><strong><a href="https://github.com/shipenghe/douzou/blob/main/README.en.md">DouZou</a></strong><br>Save images, video, and audio from webpages to your computer.</td>
+  </tr>
+</table>

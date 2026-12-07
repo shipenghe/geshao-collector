@@ -6,9 +6,11 @@
 
 当前版本支持 QQ 音乐网页播放器。
 
+**[下载最新版](https://github.com/shipenghe/geshao-collector/releases/latest)**
+
 ## 安装
 
-1. 解压 `Geshao-Collector-v0.1.1.zip`，保留其中的 `Geshao-Collector` 文件夹。
+1. 在发布页的 **Assets** 中下载 `Geshao-Collector-v*.zip` 安装包，解压并保留里面的 `Geshao-Collector` 文件夹。**Source code (zip)** 是源码包。
 2. 在桌面版 Chrome 或 Edge 打开 `chrome://extensions` 或 `edge://extensions`，开启开发者模式。
 3. 点击 **加载已解压的扩展程序**，选择包含 `manifest.json` 的文件夹。可从工具栏的扩展菜单固定歌烧素材助手。
 
@@ -23,3 +25,16 @@
 ## 开发
 
 需要 Node.js 20+。运行 `npm ci`、`npm run build` 和 `npm test`。从源码测试可以直接加载工程根目录；`npm run package` 会在 `dist/` 生成安装 ZIP。
+
+## 其他插件
+
+<table>
+  <tr>
+    <td><a href="https://github.com/shipenghe/forge-anywhere#readme"><img src="https://raw.githubusercontent.com/shipenghe/forge-anywhere/main/docs/forge-anywhere-icon.png" width="56" height="56" alt="Forge Anywhere"></a></td>
+    <td><strong><a href="https://github.com/shipenghe/forge-anywhere#readme">Forge Anywhere</a></strong><br>把网页图片、视频和音频发送到 Forge 或 Tusi 画布。</td>
+  </tr>
+  <tr>
+    <td><a href="https://github.com/shipenghe/douzou#readme"><img src="https://raw.githubusercontent.com/shipenghe/douzou/main/icons/icon128.png" width="56" height="56" alt="兜走 DouZou"></a></td>
+    <td><strong><a href="https://github.com/shipenghe/douzou#readme">兜走 DouZou</a></strong><br>把网页图片、视频和音频保存到电脑。</td>
+  </tr>
+</table>
