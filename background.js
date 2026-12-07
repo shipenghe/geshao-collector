@@ -108,10 +108,13 @@ function lyricFile(lyrics, track) {
   }
   const pad = (value) => String(value).padStart(2, '0')
   const synchronized = lines.map(({ text, time }) => {
-    const ticks = Math.round(time * 100)
-    const minutes = Math.floor(ticks / 6000)
-    const seconds = Math.floor((ticks % 6000) / 100)
-    return `[${pad(minutes)}:${pad(seconds)}.${pad(ticks % 100)}]${text}`
+    const ticks = Math.round(time * 1000)
+    const minutes = Math.floor(ticks / 60_000)
+    const seconds = Math.floor((ticks % 60_000) / 1000)
+    const fraction = String(ticks % 1000)
+      .padStart(3, '0')
+      .replace(/0$/, '')
+    return `[${pad(minutes)}:${pad(seconds)}.${fraction}]${text}`
   })
   return {
     text: [...tags, ...synchronized].join('\n') + '\n',

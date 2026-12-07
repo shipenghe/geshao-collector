@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "__MSG_extensionName__",
   "description": "__MSG_extensionDescription__",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "default_locale": "en",
   "permissions": ["storage", "downloads", "offscreen"],
   "host_permissions": ["https://y.qq.com/*"],
@@ -30,7 +30,7 @@
         "https://y.qq.com/n/ryqq/player*",
         "https://y.qq.com/n/ryqq_v2/player*"
       ],
-      "js": ["audio-formats.js", "qq-audio-observer.js"],
+      "js": ["audio-formats.js", "qq-audio-observer.js", "qq-lyrics-bridge.js"],
       "run_at": "document_start",
       "world": "MAIN"
     },

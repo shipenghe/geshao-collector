@@ -1,4 +1,4 @@
-# Geshao Collector · v0.1.3
+# Geshao Collector · v0.1.4
 
 [简体中文](README.md)
 
@@ -18,7 +18,7 @@ The current version supports the QQ Music web player.
 
 1. Open QQ Music from **Find music** and play a song in the web player. Refresh any player tab that was already open before installation.
 2. Choose **Collect this track**. The popup shows the track, audio, and lyrics it found and explains reasons such as preview playback, media still loading, unsupported formats, or unreadable sources.
-3. Download available audio and transfer it to your phone for local import in Geshao. Use **Copy lyrics** to paste the text into Geshao’s lyric editor. You can also save lyrics as TXT, or as LRC when their original line timestamps are available.
+3. Download available audio and transfer it to your phone for local import in Geshao. Use **Copy lyrics** to paste the text into Geshao’s lyric editor. Original line times that match the current track are kept in LRC exports. Other lyrics can be saved as TXT. Lyric times follow the full track, so previews may start later on that timeline.
 
 The extension attempts to read available audio for the current track, up to 32 MiB per file. It validates the audio format and reports protected sources. Audio and lyrics are reported independently. Track details and media stay local to the browser and its downloads.
 

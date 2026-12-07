@@ -24,7 +24,7 @@ function exampleResult({ timed = true, audioBytes = 3 } = {}) {
       timed,
       lines: [
         { text: '第一句', time: 0 },
-        { text: '下一句', time: 60.34 },
+        { text: '下一句', time: 60.337 },
       ],
     },
   }
@@ -210,7 +210,7 @@ test('saves a genuine timeline as LRC and uses plain text if a lyric line has no
   assert.equal(browser.downloads[0].blob.type, 'application/octet-stream')
   assert.equal(
     await browser.downloads[0].blob.text(),
-    '[ti:原曲]\n[ar:歌手]\n[00:00.00]第一句\n[01:00.34]下一句\n'
+    '[ti:原曲]\n[ar:歌手]\n[00:00.00]第一句\n[01:00.337]下一句\n'
   )
   delete current.lyrics.lines[1].time
   await browser.send({ kind: 'COLLECT_TRACK' })

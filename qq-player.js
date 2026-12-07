@@ -275,11 +275,54 @@
     return { status: 'unavailable', reason }
   }
 
+  function playerTimeline(track, lines) {
+    let timeline
+    const receive = ({ detail }) => {
+      if (typeof detail !== 'string' || detail.length > 256_000) return
+      let result
+      try {
+        result = JSON.parse(detail)
+      } catch {
+        return
+      }
+      const rows = result?.lines
+      if (
+        result?.id !== track.id ||
+        !Array.isArray(rows) ||
+        rows.length !== lines.length
+      )
+        return
+      const limit = track.duration ? track.duration + 2 : 86_400
+      if (
+        rows.every((row, index) => {
+          return (
+            row?.text === lines[index].text &&
+            Number.isFinite(row.time) &&
+            row.time >= 0 &&
+            row.time <= limit &&
+            (index === 0 || row.time >= rows[index - 1].time)
+          )
+        })
+      )
+        timeline = rows.map(({ text, time }) => ({ text, time }))
+    }
+    document.addEventListener('geshao:qq-lyrics-result', receive)
+    try {
+      document.dispatchEvent(
+        new CustomEvent('geshao:qq-lyrics-query', { detail: track.id })
+      )
+    } finally {
+      document.removeEventListener('geshao:qq-lyrics-result', receive)
+    }
+    return timeline
+  }
+
   function readLyrics(track, element) {
     const cues = trackLyrics(element)
     if (cues.length) return resultLyrics(cues)
+    const qqRegion = document.querySelector('#qrc_ctn')
     const region =
-      document.querySelector('#qrc_ctn') ||
+      qqRegion ||
       document.querySelector('#lrc_content') ||
       document.querySelector('#js_lrc_content') ||
       document.querySelector('.song_info__lyric .song_info__box')
@@ -312,6 +355,10 @@
     )
       return unavailableLyrics('LYRICS_LOADING')
     lastLyrics = { id: track.id, fingerprint }
+    if (qqRegion && lines.some((line) => !Number.isFinite(line.time))) {
+      const timeline = playerTimeline(track, lines)
+      if (timeline) return resultLyrics(timeline)
+    }
     return resultLyrics(lines)
   }
 

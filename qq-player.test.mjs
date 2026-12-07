@@ -5,6 +5,13 @@ import vm from 'node:vm'
 
 const code = await readFile(new URL('./qq-player.js', import.meta.url), 'utf8')
 
+class LyricEvent extends Event {
+  constructor(type, { detail }) {
+    super(type)
+    this.detail = detail
+  }
+}
+
 function node(textContent, attrs = {}, overrides = {}) {
   return {
     textContent,
@@ -43,6 +50,7 @@ function fixture(overrides = {}) {
     headingId: null,
     session: null,
     dialogs: [],
+    timeline: null,
     ...overrides,
   }
   const songLink = (path, title = '') => node(title, {}, { href: path })
@@ -79,7 +87,20 @@ function fixture(overrides = {}) {
           : null,
     }
   )
+  const events = new EventTarget()
+  events.addEventListener('geshao:qq-lyrics-query', () => {
+    if (state.timeline) {
+      events.dispatchEvent(
+        new LyricEvent('geshao:qq-lyrics-result', {
+          detail: JSON.stringify(state.timeline),
+        })
+      )
+    }
+  })
   const document = {
+    addEventListener: events.addEventListener.bind(events),
+    removeEventListener: events.removeEventListener.bind(events),
+    dispatchEvent: events.dispatchEvent.bind(events),
     querySelector(selector) {
       if (selector === '.player__ft') return footer
       if (selector === state.lyricSelector) return lyricRegion
@@ -94,6 +115,7 @@ function fixture(overrides = {}) {
   }
   const context = vm.createContext({
     URL,
+    CustomEvent: LyricEvent,
     location: state.location,
     document,
     navigator: {
@@ -109,6 +131,34 @@ function fixture(overrides = {}) {
 }
 
 const plain = (value) => JSON.parse(JSON.stringify(value))
+
+test('matches original player times to the current song and rendered text', () => {
+  const timeline = {
+    id: 'sample',
+    lines: [
+      { text: '第一句', time: 2.025 },
+      { text: '第二句', time: 9.01 },
+    ],
+  }
+  const { inspect } = fixture({
+    lyricSelector: '#qrc_ctn',
+    rows: [node('第一句'), node('第二句')],
+    timeline,
+  })
+  assert.deepEqual(plain(inspect().lyrics), {
+    status: 'ready',
+    timed: true,
+    lines: timeline.lines,
+  })
+  timeline.id = 'another-song'
+  assert.equal(inspect().lyrics.timed, false)
+  timeline.id = 'sample'
+  timeline.lines[1].text = '另一句'
+  assert.equal(inspect().lyrics.timed, false)
+  timeline.lines[1].text = '第二句'
+  timeline.lines[1].time = 300
+  assert.equal(inspect().lyrics.timed, false)
+})
 
 test('collects current footer track, deduped artists, and complete visible lyric text', () => {
   const { inspect } = fixture({ rows: [node('第一句'), node('第二句\n译文')] })
@@ -320,10 +370,14 @@ test('reads the current QQ lyric container while audio requires login', () => {
     headingId: 'sample',
     native: [],
     dialogs: [
-      node('', {}, {
-        getClientRects: () => [{}],
-        querySelectorAll: () => [node('QQ登录')],
-      }),
+      node(
+        '',
+        {},
+        {
+          getClientRects: () => [{}],
+          querySelectorAll: () => [node('QQ登录')],
+        }
+      ),
     ],
     rows: [node('第一句'), node('第二句')],
   })

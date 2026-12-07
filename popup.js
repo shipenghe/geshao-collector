@@ -44,6 +44,10 @@ const text = {
   rangeUnknown: ['全曲时长未核实', 'Full duration unverified'],
   timed: ['带时间轴', 'Timed'],
   plainText: ['纯文本', 'Plain text'],
+  originalTimeline: [
+    '歌词按原曲计时，试听文件可能从中途开始。',
+    'Lyric times follow the full track. The preview may start later.',
+  ],
   saveAudio: ['下载音频', 'Download audio'],
   copyLyrics: ['复制歌词', 'Copy lyrics'],
   saveLrc: ['保存 LRC', 'Save LRC'],
@@ -380,7 +384,7 @@ function lyricPreview(lines) {
   return card
 }
 
-function renderLyrics(lyrics) {
+function renderLyrics(lyrics, audioScope) {
   const lines =
     lyrics?.status === 'ready'
       ? lyrics.lines.map((line) => line.text).filter(Boolean)
@@ -394,6 +398,8 @@ function renderLyrics(lyrics) {
   }
 
   const element = section('lyrics', t(lyrics.timed ? 'timed' : 'plainText'))
+  if (lyrics.timed && audioScope === 'preview')
+    element.append(node('p', 'detail', t('originalTimeline')))
   element.append(
     actions(
       button('copyLyrics', (target) => copyLyrics(lines.join('\n'), target)),
@@ -421,7 +427,7 @@ function render(result) {
   card.append(
     renderTrack(result.track),
     renderAudio(result.audio),
-    renderLyrics(result.lyrics)
+    renderLyrics(result.lyrics, result.audio?.scope)
   )
   resultNode.replaceChildren(card)
 }
